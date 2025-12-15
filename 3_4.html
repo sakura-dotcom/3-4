@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Исключающее ИЛИ (XOR)</title>
+</head>
+<body>
+    <script>
+        function xor(a, b) {
+            return (a || b) && !(a && b);
+        }
+    </script>
+
+    <h2>Калькулятор XOR</h2>
+    
+    <div style="margin: 20px 0;">
+        <label>
+            <input type="checkbox" id="inputA"> A
+        </label>
+        <label style="margin-left: 10px;">
+            <input type="checkbox" id="inputB"> B
+        </label>
+        <button onclick="calculateXor()" style="margin-left: 10px; padding: 5px 10px;">Вычислить XOR</button>
+    </div>
+    
+    <p>Результат: <span id="result">false</span></p>
+
+    <script>
+        function calculateXor() {
+            const a = document.getElementById('inputA').checked;
+            const b = document.getElementById('inputB').checked;
+            
+            const result = xor(a, b);
+            
+            document.getElementById('result').textContent = result;
+        }
+    </script>
+
+    <h3>Таблица истинности XOR:</h3>
+    <table border="1" cellpadding="5">
+        <tr>
+            <th>A</th>
+            <th>B</th>
+            <th>A XOR B</th>
+        </tr>
+        <tr>
+            <td>false</td>
+            <td>false</td>
+            <td>false</td>
+        </tr>
+        <tr>
+            <td>false</td>
+            <td>true</td>
+            <td>true</td>
+        </tr>
+        <tr>
+            <td>true</td>
+            <td>false</td>
+            <td>true</td>
+        </tr>
+        <tr>
+            <td>true</td>
+            <td>true</td>
+            <td>false</td>
+        </tr>
+    </table>
+</body>
+</html>
